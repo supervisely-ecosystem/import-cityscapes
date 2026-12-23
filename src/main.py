@@ -1,6 +1,5 @@
 import os
 import random
-import shutil
 import json
 import supervisely as sly
 import glob
@@ -9,6 +8,10 @@ from supervisely.io.fs import file_exists, get_file_name, get_file_name_with_ext
 from supervisely.imaging.color import generate_rgb
 from pathlib import Path
 from dotenv import load_dotenv
+from safe_archive import extract_archive, guard_team_files_archives
+
+guard_team_files_archives()
+
 
 if sly.is_development():
     load_dotenv("local.env")
@@ -102,7 +105,7 @@ def import_cityscapes(api: sly.Api, task_id, context, state, app_logger):
         extract_path = os.path.join(os.path.dirname(data_path), project_name)
 
         try:
-            shutil.unpack_archive(data_path, extract_path)
+            extract_archive(data_path, extract_path)
             silent_remove(data_path)
             data_path = extract_path
         except ValueError as e:
