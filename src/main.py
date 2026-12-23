@@ -8,7 +8,10 @@ from supervisely.io.fs import file_exists, get_file_name, get_file_name_with_ext
 from supervisely.imaging.color import generate_rgb
 from pathlib import Path
 from dotenv import load_dotenv
-from safe_archive import extract_archive
+from safe_archive import extract_archive, guard_team_files_archives
+
+guard_team_files_archives()
+
 
 if sly.is_development():
     load_dotenv("local.env")
